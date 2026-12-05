@@ -104,6 +104,10 @@ nav ul a:hover{background:var(--paper)}
 .gal figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
 .gal img{height:220px;width:auto;border-radius:12px;display:block;background:var(--paper)}
 .gal figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.vids{display:flex;flex-wrap:wrap;gap:20px;margin-top:12px}
+.vids figure{margin:0;flex:0 1 300px;max-width:100%}
+.vids video{width:100%;height:auto;max-height:520px;object-fit:contain;background:#000;border-radius:14px;display:block}
+.vids figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .repl{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mute);background:color-mix(in srgb,var(--paper) 80%,transparent);padding:2px 8px;border-radius:99px}
 
 /* about */
@@ -287,6 +291,7 @@ const projects = [
   alts:['Industrial visit to a plastic toy maker','Assembling the extruder in the workshop','The team holding the first recycled filament'],
   steps:['Visits to a plastic toy maker, an extrusion screw maker and an electrical board maker taught us recycling processes and led to a custom screw design.','Shredded granules melt in a heated barrel at 200 to 260°C, are pushed through a die by the screw, then cooled and spooled.','Working filament from waste plastic, with controls tailored for safe, automated operation.'],
   gallery:[['img/pr-motor.jpg','Geared motor drive'],['img/pr-screw.jpg','Custom extrusion screw'],['img/pr-welding.jpg','Fabricating the frame'],['img/pr-team-build.jpg','Assembly'],['img/pr-workshop.jpg','In the workshop']],
+  videos:[['video/pr-extruder-running.mp4','img/pr-extruder-running-poster.jpg','The extruder running and producing filament'],['video/pr-workshop-build.mp4','img/pr-workshop-build-poster.jpg','Building the machine in the workshop']],
   out:['A complete extruder built for about ₹30,000','Custom screw design for efficient melting and flow in a low-cost setup','About 80% lower energy use than producing new filament, closing the loop on plastic waste'],
   learn:'Talking to the people who make screws and control boards shaped the design more than any calculation. Building it ourselves showed where low cost and reliability pull against each other.'},
  {id:'chewelle', k:'pendant', name:'Chewelle', kind:'3D-printable dough press', year:'2026', role:'Product designer', time:'Concept to tested print', tools:'SolidWorks, FEA, FDM 3D printing', team:'Designed for the Chewelle dog treat brand',
@@ -330,6 +335,7 @@ document.getElementById('projects').innerHTML = projects.map((p,i) => `
   <div class="render"${i%2?' style="background:var(--bg)"':''}>${p.img?`<img src="${p.img}" alt="${p.alt}" loading="lazy"${p.dark?' class="cover"':''}>`:draw(p.k,'')+'<span class="repl">Replace with your final render</span>'}</div>
   <div class="steps">${[ '', 'sk', 'cad' ].map((m,j) => `<div class="step"><div class="img"${i%2?' style="background:var(--bg)"':''}>${p.imgs?`<img src="${p.imgs[j]}" alt="${p.alts[j]}" loading="lazy"${p.photo?' class="cover"':''}>`:j===0?`<svg viewBox="0 0 400 300" aria-hidden="true"><g fill="none" stroke="var(--mute)" stroke-width="1.5"><rect x="60" y="60" width="120" height="80" rx="6"/><rect x="200" y="60" width="140" height="80" rx="6"/><rect x="60" y="160" width="280" height="80" rx="6"/></g><text x="80" y="110" class="hand" style="font-family:Caveat;font-size:22px;fill:var(--acc-ink)">insights</text><text x="220" y="110" style="font-family:Caveat;font-size:22px;fill:var(--acc-ink)">user quotes</text><text x="80" y="210" style="font-family:Caveat;font-size:22px;fill:var(--acc-ink)">journey map and pain points</text></svg>`:draw(p.k,m,p.w)+`<span class="repl">Replace with your ${stepNames[j].toLowerCase()}</span>`}</div><h3>${(p.names||stepNames)[j]}</h3><p>${p.steps[j]}</p></div>`).join('')}</div>
   ${p.gallery?`<div class="gal">${p.gallery.map(g=>`<figure><img src="${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('')}</div>`:''}
+  ${p.videos?`<h3 style="margin-top:32px">Video</h3><div class="vids">${p.videos.map(v=>`<figure><video src="${v[0]}" poster="${v[1]}" controls playsinline preload="none"></video><figcaption>${v[2]}</figcaption></figure>`).join('')}</div>`:''}
   <div class="out"><div><h3 style="margin-bottom:10px">Outcome</h3><ul>${p.out.map(o=>`<li>${o}</li>`).join('')}</ul></div><div><h3 style="margin-bottom:10px">What I learned</h3><p class="mute">${p.learn}</p></div></div>
   
  </div>
