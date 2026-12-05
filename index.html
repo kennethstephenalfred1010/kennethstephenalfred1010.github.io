@@ -96,6 +96,8 @@ nav ul a:hover{background:var(--paper)}
 .hero img,.render img,.card .img img,.step .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.render img.cover,.card .img img{object-fit:cover}
 .step .img img.cover{object-fit:cover}
 .meta .wide{grid-column:1/-1}
+.tldr{margin:16px 0 0;padding:14px 18px;border-left:4px solid var(--acc);background:var(--paper);border-radius:0 12px 12px 0;font-size:15px;line-height:1.55;max-width:none}
+.tldr span{display:block}.tldr b{color:var(--acc-ink)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 .stats div{background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px}
 .stats b{display:block;font-size:clamp(18px,2vw,24px);font-weight:800;letter-spacing:-.02em}
@@ -195,7 +197,7 @@ img,svg,video{max-width:100%}
     <div><span>2026</span><p style="margin:0"><strong>MSc Advanced Mechanical Engineering</strong>, University of Leicester<br><span class="mute">Individual project: topology-optimised FDM spur gears in PLA and ABS, with FEA and physical testing.</span></p></div>
     <div><span>2026</span><p style="margin:0"><strong>Chassis designer</strong>, Innova Society, UK Lunabotics<br><span class="mute">Chassis CAD, FEA and master integration for a lunar excavation rover.</span></p></div>
     <div><span>2021 to 2022</span><p style="margin:0"><strong>Team Lead</strong>, Team Mechintosh, BAJA SAEINDIA<br><span class="mute">Led 25 engineers to build an off-road vehicle; finished 20th of 340 teams.</span></p></div>
-    <div><span>Final year</span><p style="margin:0"><strong>BE Mechanical Engineering</strong><br><span class="mute">Final year project: plastic recycling extrusion system for 3D-printing filament.</span></p></div>
+    <div><span>2021 to 2022</span><p style="margin:0"><strong>BE Mechanical Engineering</strong><br><span class="mute">Final year project: plastic recycling extrusion system for 3D-printing filament.</span></p></div>
    </div>
    <figure style="margin:28px 0 0"><img src="img/grad.jpg" alt="Kenneth in graduation gown in front of the University of Leicester congratulations board" loading="lazy" style="width:100%;max-width:560px;border-radius:14px;display:block"><figcaption class="note" style="margin-top:6px">MSc graduation, University of Leicester</figcaption></figure>
    <h3 style="margin:32px 0 12px">Outside work</h3>
@@ -248,7 +250,7 @@ const dims = w => `<g class="dim"><line x1="80" y1="276" x2="320" y2="276"/><lin
 const draw = (k, mode, w='') => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" class="${mode}" aria-hidden="true">${mode==='cad'?grid:''}${P[k]}${mode==='cad'?dims(w):''}</svg>`;
 
 const projects = [
- {id:'spur-gear', k:'machine', name:'Topology-Optimised Spur Gears', kind:'MSc individual project, University of Leicester', year:'2026', role:'Sole designer and analyst', time:'Jan to Apr 2026', tools:'SolidWorks topology study, SolidWorks Simulation (FEA), Bambu Lab FDM printing', team:'Individual project, PLA and ABS gears',
+ {id:'spur-gear', sum:['Can topology optimisation make 3D-printed gears lighter?', 'Sole designer and analyst', 'Optimised gears printed up to 20% heavier (48 g vs 40 g) against an 11.6% predicted saving, with FEA safety factors of 62.9 (PLA) and 51.2 (ABS)'], k:'machine', name:'Topology-Optimised Spur Gears', kind:'MSc individual project, University of Leicester', year:'2026', role:'Sole designer and analyst', time:'Jan to Apr 2026', tools:'SolidWorks topology study, SolidWorks Simulation (FEA), Bambu Lab FDM printing', team:'Individual project, PLA and ABS gears',
   img:'img/gear-to50.png', alt:'Print-ready model of the topology-optimised 45-tooth spur gear with internal voids between hub and rim',
   line:'Topology-optimised 45-tooth spur gears for FDM printing, studied in PLA and ABS.',
   brief:'For my MSc individual project I redesigned a 45-tooth, module 2 spur gear (90 mm PCD, 15° pressure angle, 10 mm face width) using topology optimisation, analysed it with FEA, and 3D printed it in PLA and ABS. The headline result was unexpected: the optimised gears printed up to 20% heavier than the solid ones.',
@@ -259,7 +261,7 @@ const projects = [
   steps:['SolidWorks topology studies were run at several material-removal targets under a tooth-contact load, then compared for stiffness and printability.','TO-50 was selected as the best balance of stiffness and printable features: about 20 internal voids between a solid hub and rim.','Linear static FEA in PLA and ABS (peak von Mises about 0.43 MPa), then printed on Bambu Lab printers with gyroid infill (PLA 45%, ABS 75%).'],
   out:['FDM mass paradox: optimised gears weighed up to 20% more than solid ones (PLA 48 g vs 40 g) against an 11.6% predicted saving','Cause traced to slicer wall loops around the voids, which raised surface area by 32.3%','FEA stiffness 1,536 N/mm (PLA) and 1,023 N/mm (ABS), safety factors 62.9 and 51.2; no measurable wear after about 1,620 tooth engagements'],
   learn:'Topology optimisation assumes solid material, but FDM prints walls plus infill, so savings on screen can vanish in the slicer. Design for the manufacturing process, not just the load case. Motor-driven testing was not completed after a driver fault, which taught me to build and check test rigs early.'},
- {id:'cfd-step', k:'machine', name:'CFD: Backward-Facing Step', kind:'MSc CFD coursework, University of Leicester', year:'2025', role:'Individual analysis', time:'Spring 2025', tools:'Simcenter STAR-CCM+, RANS k-omega SST', team:'Individual coursework, benchmark case from Armaly et al. (1983)',
+ {id:'cfd-step', sum:['Predict flow separation and reattachment behind a backward-facing step at 10.98 m/s', 'Individual analyst, from setup to mesh study', 'Mesh-converged 62,776-cell model with wall y+ below 3 and a 32.4 Pa pressure drop'], k:'machine', name:'CFD: Backward-Facing Step', kind:'MSc CFD coursework, University of Leicester', year:'2025', role:'Individual analysis', time:'Spring 2025', tools:'Simcenter STAR-CCM+, RANS k-omega SST', team:'Individual coursework, benchmark case from Armaly et al. (1983)',
   img:'img/cfd-streamlines.png', alt:'STAR-CCM+ streamlines through a backward-facing step channel, coloured by velocity magnitude',
   line:'Turbulent flow over a backward-facing step, with a mesh convergence study and inlet turbulence sensitivity.',
   brief:'A classic CFD benchmark: flow separates at a sudden step in a channel, recirculates and reattaches downstream. I set up the case in STAR-CCM+ with an individual bulk inlet velocity of 10.98 m/s, chose RANS with the k-omega SST (Menter) model for its handling of adverse pressure gradients and separation, refined the mesh until results stopped changing, then studied how inlet turbulence levels affect the flow.',
@@ -268,9 +270,10 @@ const projects = [
   imgs:['img/cfd-initial-velocity.png','img/cfd-refined-velocity.png','img/cfd-yplus.png'],
   alts:['Velocity magnitude on the initial mesh','Velocity magnitude on the refined mesh','Wall y+ contour on the refined mesh, maximum about 2.9'],
   steps:['Velocity field on the first automated mesh, used as the baseline for the convergence study.','Refined mesh with more cells near the step and walls, giving a sharper shear layer and recirculation zone.','Wall y+ stayed below 3 across the domain, so the near-wall mesh suits the k-omega SST model.'],
-  out:['Mesh convergence study run across several refinement levels before choosing the final mesh','Total pressure drop of 32.4 Pa between inlet and outlet on the refined mesh','Inlet turbulence sensitivity study on the final mesh'],
+  out:['Mesh convergence study across several refinement levels, ending on a 62,776-cell refined mesh','Wall y+ below 3 everywhere (peak about 2.9), suited to the k-omega SST model','Total pressure drop of 32.4 Pa between inlet and outlet at 10.98 m/s','Inlet turbulence sensitivity study run on the final mesh'],
   learn:'A converged residual plot is not proof of a good answer. Checking y+, comparing meshes and watching a physical quantity settle tell you far more about whether the simulation can be trusted.'},
- {id:'lunabotics', k:'rover', name:'Lunabotics', kind:'Lunar rover chassis, Innova Society', year:'2026', role:'Chassis designer', time:'Ongoing, trials summer 2026', tools:'SolidWorks, SolidWorks Simulation (FEA)', team:'Innova Society, 5+ departments',
+ {id:'lunabotics', sum:['A lunar rover chassis must carry a 40 to 50 kg payload at 4 to 5 km/h over uneven terrain', 'Chassis designer, integrating 5+ sub-teams into the master assembly', 'Aluminium-extrusion chassis checked by FEA (peak strain 1.19 × 10⁻⁴), with the prototype aimed at summer 2026 trials'], k:'rover', name:'Lunabotics', kind:'Lunar rover chassis, Innova Society', year:'2026', role:'Chassis designer', time:'Ongoing, trials summer 2026', tools:'SolidWorks, SolidWorks Simulation (FEA)', team:'Innova Society, 5+ departments',
+  stats:[['40–50 kg','design payload'],['4–5 km/h','travel speed'],['5+','sub-teams integrated']],
   img:'img/luna-master.jpg', alt:'SolidWorks master assembly of the lunar rover: extrusion chassis, payload bay and wheel',
   line:'The chassis for Innova Society\'s lunar rover, built for UK Lunabotics 2026.',
   brief:'UK Lunabotics is a NASA-inspired competition that tests autonomous excavation on lunar regolith simulant. As chassis designer, I design the frame that carries everything else and integrate the work of the excavation, deposition, power and controls teams into one master assembly.',
@@ -279,22 +282,22 @@ const projects = [
   alts:['SolidWorks model of the aluminium extrusion chassis','FEA load analysis of the structural chassis','Layout of electrical components on the base plate'],
   steps:['SolidWorks CAD of the chassis framework in aluminium extrusion profile, designed for durability and mobility.','FEA-based load analysis to check structural integrity under dynamic lunar conditions such as vibration and payload shifts.','Electrical component distribution planned for weight balance, thermal management and easy servicing.'],
   gallery:[['img/luna-camera.jpg','Camera housing'],['img/luna-profile.jpg','Extrusion profile'],['img/luna-board.jpg','Design board']],
-  out:['Master assembly integrating excavation, deposition, power and controls','SolidWorks models and interfaces for the electrical team to refine sensor and motor integration','Prototype in development for summer 2026 trials at the Open University'],
+  out:['Aluminium-extrusion chassis sized for a 40 to 50 kg payload at 4 to 5 km/h over uneven terrain','FEA on the chassis, brackets and housings for stress, fatigue and buckling; peak equivalent strain of 1.19 × 10⁻⁴ in the chassis load study','Master assembly integrating 5+ sub-teams (excavation, deposition, power, controls), with the prototype aimed at summer 2026 trials at the Open University'],
   learn:'Being the person who integrates every team\'s design taught me to design for interfaces, not just parts: mounting points, cable routes and service access matter as much as strength.', link:'https://www.innovauol.co.uk/', linkText:'Innova Society'},
- {id:'plastic-recycling', k:'machine', name:'Plastic Recycling', kind:'Extrusion system, BE final year project', year:'2026', role:'Team of four, design and build', time:'Final year project', tools:'CAD, simulation, workshop fabrication', team:'Aditya Kishore, Sreehari K V, Jithu Jose, Kenneth Stephen Alfred',
+ {id:'plastic-recycling', sum:["Small recycling startups can't afford industrial filament extruders", 'One of a four-person team covering design, procurement, fabrication and industry visits', 'Working extruder built for about ₹30,000, making 1.75 mm ±0.05 mm filament at 1 to 2 kg/hr'], k:'machine', name:'Plastic Recycling', kind:'Extrusion system, BE final year project', year:'2022', role:'Team of four, design and build', time:'Aug 2021 to Jun 2022', tools:'CAD, simulation, workshop fabrication', team:'Aditya Kishore, Sreehari K V, Jithu Jose, Kenneth Stephen Alfred',
   img:'img/plastic-extruder.jpg', alt:'The screw extruder: geared motor, barrel with band heaters and die', dark:1,
   line:'A low-cost screw extruder that turns waste plastic into 1.75 mm 3D-printing filament.',
   brief:'Small recycling startups can\'t afford industrial extruders. As four final-year BE Mechanical Engineering students, we designed and built a screw-type extrusion machine that turns waste plastics like PET into filament for FDM printers, giving them a low-cost, sustainable material supply. We handled procurement, design, manufacturing, analysis and industrial visits ourselves.',
-  stats:[['₹30K','investment'],['1–2 kg/hr','capacity'],['1.75 mm','filament size']],
+  stats:[['₹30K','total build cost'],['1–2 kg/hr','output'],['±0.05 mm','on 1.75 mm filament']],
   names:['Industry visits','Building the machine','Final output'],
   imgs:['img/pr-visit.jpg','img/pr-assembly.jpg','img/pr-output.jpg'], photo:1,
   alts:['Industrial visit to a plastic toy maker','Assembling the extruder in the workshop','The team holding the first recycled filament'],
   steps:['Visits to a plastic toy maker, an extrusion screw maker and an electrical board maker taught us recycling processes and led to a custom screw design.','Shredded granules melt in a heated barrel at 200 to 260°C, are pushed through a die by the screw, then cooled and spooled.','Working filament from waste plastic, with controls tailored for safe, automated operation.'],
   gallery:[['img/pr-motor.jpg','Geared motor drive'],['img/pr-screw.jpg','Custom extrusion screw'],['img/pr-welding.jpg','Fabricating the frame'],['img/pr-team-build.jpg','Assembly'],['img/pr-workshop.jpg','In the workshop']],
   videos:[['video/pr-extruder-running.mp4','img/pr-extruder-running-poster.jpg','The extruder running and producing filament'],['video/pr-workshop-build.mp4','img/pr-workshop-build-poster.jpg','Building the machine in the workshop']],
-  out:['A complete extruder built for about ₹30,000','Custom screw design for efficient melting and flow in a low-cost setup','About 80% lower energy use than producing new filament, closing the loop on plastic waste'],
+  out:['Complete extruder built for about ₹30,000, funded by the Tamil Nadu State Council for Science and Technology','Output of 1 to 2 kg/hr of 1.75 mm filament held to ±0.05 mm diameter','Barrel melts at 200 to 260°C through a custom screw, using about 80% less energy than producing new filament'],
   learn:'Talking to the people who make screws and control boards shaped the design more than any calculation. Building it ourselves showed where low cost and reliability pull against each other.'},
- {id:'chewelle', k:'pendant', name:'Chewelle', kind:'3D-printable dough press', year:'2026', role:'Product designer', time:'Concept to tested print', tools:'SolidWorks, FEA, FDM 3D printing', team:'Designed for the Chewelle dog treat brand',
+ {id:'chewelle', sum:['Treat makers need a simple, low-cost way to press uniform dog treats in batches', 'Product designer, from CAD and FEA to printed prototype', 'Three-part PLA press, printed, tested and ready to produce'], k:'pendant', name:'Chewelle', kind:'3D-printable dough press', year:'2026', role:'Product designer', time:'Concept to tested print', tools:'SolidWorks, FEA, FDM 3D printing', team:'Designed for the Chewelle dog treat brand',
   img:'img/ch-assembly.jpg', alt:'CAD render of the Chewelle dough press: multi-cavity base, cavity platen and handle press',
   line:'A 3D-printable dough press for making dog treats in batches.',
   brief:'I designed a custom dough press for efficient dog treat production under the Chewelle brand. A multi-cavity platen presses a whole batch of uniform treats at once, driven by a sturdy cylindrical handle. It suits pet treat makers at home or in small-scale production, and the whole assembly is optimised for FDM printing in PLA or ABS.',
@@ -306,7 +309,7 @@ const projects = [
   gallery:[['img/ch-exploded.jpg','Exploded view'],['img/ch-base-top.jpg','Base, top view'],['img/ch-flare.jpg','Flared press base'],['img/ch-printing.jpg','Printing in PLA'],['img/ch-printed.jpg','Printed and tested'],['img/ch-printed-2.jpg','Ready to produce']],
   out:['Tested as a PLA print and ready for production','Three printable parts: base, cavity platen and handle press','Infill tuned between 30 and 90% for strength where it matters'],
   learn:'Designing for FDM printing from the start, and using my CAD and FEA experience to plan infill and structural strength, meant the printed press worked well in testing.'},
- {id:'baja', k:'rover', name:'BAJA SAEINDIA 2022', kind:'Off-road vehicle, Team Mechintosh', year:'2022', role:'Team Lead', time:'2021 to 2022', tools:'SolidWorks, fabrication, procurement', team:'Team Mechintosh, 25 engineers',
+ {id:'baja', sum:['Design, fund and build a competitive off-road vehicle with a student team', 'Team Lead of 25 engineers', '20th of 340 teams at NATRAX, Pithampur (April 2022), with ₹10 lakh raised'], k:'rover', name:'BAJA SAEINDIA 2022', kind:'Off-road vehicle, Team Mechintosh', year:'2022', role:'Team Lead', time:'2021 to 2022', tools:'SolidWorks, fabrication, procurement', team:'Team Mechintosh, 25 engineers',
   img:'img/baja-group.jpg', alt:'Team Mechintosh with vehicle 66 at BAJA SAEINDIA 2022', dark:1,
   line:'Led a 25-member student team to design, build and race an off-road vehicle, finishing 20th of 340 teams.',
   brief:'BAJA SAEINDIA is a national competition where student teams design, build and race a single-seat off-road vehicle. As Team Lead I coordinated SolidWorks modelling of the chassis, suspension and roll cage, ran fabrication and procurement, and raised ₹10 lakh in funding to get vehicle 66 to the event.',
@@ -315,7 +318,7 @@ const projects = [
   imgs:['img/baja-car.jpg','img/baja-team.jpg','img/baja-group.jpg'], photo:1,
   alts:['Vehicle 66 with team members on board','Team Mechintosh with vehicle 66','Team group photo at BAJA SAEINDIA'],
   steps:['Chassis, suspension and roll cage modelled in SolidWorks, then fabricated by the team.','25 students across design, fabrication, procurement and finance, coordinated by me as Team Lead.','Vehicle 66 competed at the national event, finishing 20th of 340 teams.'],
-  out:['Finished 20th of 340 teams nationally','Raised ₹10 lakh in sponsorship and funding','Delivered a working vehicle on schedule with a student team of 25'],
+  out:['Finished 20th of 340 teams at the physical round at NATRAX, Pithampur, April 2022','Raised ₹10 lakh in sponsorship and funding','Delivered a working vehicle on schedule with a student team of 25'],
   learn:'Leading a large team taught me that most engineering problems are also planning problems: ordering parts early, freezing the design on time and keeping everyone working to the same model.'}
 ];
 
@@ -329,7 +332,7 @@ document.getElementById('projects').innerHTML = projects.map((p,i) => `
 <section class="band proj" id="${p.id}" aria-labelledby="${p.id}-h"${i%2?' style="background:var(--paper)"':''}>
  <div class="wrap">
   <div class="proj-head">
-   <div><p class="kind">${p.kind}</p><h2 id="${p.id}-h">${p.name}</h2><p style="font-size:20px;margin-top:14px">${p.line}</p><p class="mute">${p.brief}</p>${p.link?`<p><a href="${p.link}">${p.linkText}</a></p>`:""}</div>
+   <div><p class="kind">${p.kind}</p><h2 id="${p.id}-h">${p.name}</h2>${p.sum?`<p class="tldr"><span><b>Problem:</b> ${p.sum[0]}.</span> <span><b>My role:</b> ${p.sum[1]}.</span> <span><b>Result:</b> ${p.sum[2]}.</span></p>`:''}<p style="font-size:20px;margin-top:14px">${p.line}</p><p class="mute">${p.brief}</p>${p.link?`<p><a href="${p.link}">${p.linkText}</a></p>`:""}</div>
    <div><dl class="meta"><div><dt>Year</dt><dd>${p.year}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div><div><dt>Duration</dt><dd>${p.time}</dd></div><div><dt>Tools</dt><dd>${p.tools}</dd></div>${p.team?`<div class="wide"><dt>Team</dt><dd>${p.team}</dd></div>`:''}</dl>${p.stats?`<div class="stats">${p.stats.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`:''}</div>
   </div>
   <div class="render"${i%2?' style="background:var(--bg)"':''}>${p.img?`<img src="${p.img}" alt="${p.alt}" loading="lazy"${p.dark?' class="cover"':''}>`:draw(p.k,'')+'<span class="repl">Replace with your final render</span>'}</div>
