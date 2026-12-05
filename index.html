@@ -133,7 +133,14 @@ footer{background:var(--ink);color:var(--bg);padding:0 max(5vw,16px) 32px;font-s
  .steps{grid-template-columns:minmax(0,1fr)}
  .photo{max-width:340px}
 }
-@media(max-width:600px){nav ul a{padding:10px 8px;font-size:15px}.hero .tag{display:none}}
+@media(max-width:600px){nav ul a{padding:10px 8px;font-size:15px}.hero .tag{display:none}
+ .xp div{grid-template-columns:minmax(0,1fr);gap:4px}
+ .contact .btns .btn{max-width:100%;overflow-wrap:anywhere;word-break:break-word;padding:10px 20px;text-align:left;font-size:15px}
+}
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,video{max-width:100%}
+.hero,.render,.step .img,.photo,.card .img{max-width:100%}
+@media(max-width:600px){.hero,.render{min-height:0}}
 </style>
 </head>
 <body>
