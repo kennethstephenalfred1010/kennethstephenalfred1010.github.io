@@ -25,11 +25,35 @@ function paint() {
 }
 measure(); addEventListener('resize', measure);
 
+/* Once the opening is in, fetch the rest of the pictures so none are blank on arrival. */
+const fetchAll = r => $$('img[loading=lazy]', r).forEach(i => { i.loading = 'eager'; });
+addEventListener('load', () => { if (!navigator.connection?.saveData) $$('img[loading=lazy]').forEach(i => { if (!i.closest('details')) i.loading = 'eager'; }); });
+$$('details').forEach(d => d.addEventListener('toggle', () => fetchAll(d)));
+
 /* Copy email */
 $('#copy').addEventListener('click', async () => {
   const m = $('#copied');
   try { await navigator.clipboard.writeText($('#addr').textContent); m.textContent = 'Copied'; }
   catch { m.textContent = 'Press and hold the address to copy it'; }
+});
+
+/* Menu: loose tabs over the opening film, one solid bar over the pages below. */
+const head = $('header'), work = $('#work');
+const bar = () => head.classList.toggle('bar', work.getBoundingClientRect().top <= head.offsetHeight);
+bar(); addEventListener('scroll', bar, { passive: true }); addEventListener('resize', bar);
+
+/* Picture rows: arrows and a hint, only when there is more to see. */
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+$$('.gal').forEach(g => {
+  const c = document.createElement('div'); c.className = 'cue';
+  c.innerHTML = '<span>Swipe or use the arrows to see more</span>' + ['Previous pictures|M10 3L5 8l5 5', 'Next pictures|M6 3l5 5-5 5'].map(b => { const [n, d] = b.split('|'); return `<button type="button" aria-label="${n}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg></button>`; }).join('');
+  g.after(c);
+  const [prev, next] = $$('button', c);
+  const see = () => { const max = g.scrollWidth - g.clientWidth; c.hidden = max < 8; prev.disabled = g.scrollLeft < 8; next.disabled = g.scrollLeft > max - 8; };
+  const go = d => g.scrollBy({ left: d * g.clientWidth * .8, behavior: still.matches ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  g.addEventListener('scroll', see, { passive: true });
+  const ro = new ResizeObserver(see); ro.observe(g); $$('figure', g).forEach(f => ro.observe(f));
 });
 
 if (!window.gsap || !window.ScrollTrigger) return;
